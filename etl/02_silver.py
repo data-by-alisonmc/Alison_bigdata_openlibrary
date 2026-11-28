@@ -138,6 +138,7 @@ def limpiar_valoraciones(spark):
         ("valor_fuera_de_rango", F.coalesce(
             ~F.expr("try_cast(valoracion as int) between 1 and 5"), F.lit(True))),
         ("fecha_invalida", F.expr("try_cast(fecha as date)").isNull()),
+        ("fecha_futura", F.expr("try_cast(fecha as date) > current_date()")),
     ])
     limpio = df.filter(F.col("motivo").isNull()).select(
         nulo_si_vacio(F.col("obra_clave")).alias("obra_clave"),
