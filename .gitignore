@@ -1,0 +1,25 @@
+# Salidas generadas por el ETL (se pueden regenerar con ejecutar_todo.sh)
+data/*
+!data/README.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv-bigdata/
+venv-pgtest/
+venv-pgadmin/
+.ipynb_checkpoints/
+
+# Spark / Java / Hadoop
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+hadoop-*/
+*.crc
+_SUCCESS
+
+# Intermedios del PDF del manual (el PDF sí se versiona)
+manual/*.ps
+manual/
